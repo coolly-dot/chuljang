@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3f2a7a">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -49,10 +49,7 @@ small{color:#777}
 var APP = 'https://script.google.com/a/macros/gnsw.kr/s/AKfycbyB_dOf55gpLVUcJAcUlqKsatJC4OTXB4iEENgm7wlvZa48LY7cYhDZ3_VjMlPbRIOr8w/exec';
 document.getElementById('go').href = APP;
 var standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-var guide = /guide/.test(location.search);
-var seen = false; try { seen = localStorage.getItem('seen') === '1'; localStorage.setItem('seen', '1'); } catch (e) {}
-if (guide) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-else if (standalone || seen) location.replace(APP);
+if (standalone) location.replace(APP);
 </script>
 </body>
 </html>
