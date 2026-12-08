@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출장자료</title>
+<meta name="apple-mobile-web-app-title" content="출장자료">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3f2a7a">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f2f9;color:#222}header{background:#3f2a7a;color:#fff;padding:22px 18px;display:flex;align-items:center;gap:12px}header img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}header b{font-size:21px}main{padding:18px;max-width:520px;margin:auto}.go{display:block;text-align:center;background:#3f2a7a;color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;font-weight:700;margin:6px 0 20px}.card{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;line-height:1.7}.card h3{margin:0 0 6px;font-size:16px;color:#3f2a7a}ol{margin:0;padding-left:20px}small{color:#777}.warn{background:#fff8e1;border:1px solid #ffe08a;color:#6b5200;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}</style>
+</head>
+<body>
+<header><img src="icon-180.png" alt=""><b>출장자료 (관리자용)</b></header>
+<main>
+<div class="warn">🔑 관리자로 지정된 분만 자료가 보여요. 일반 직원은 "출장신청서" 아이콘을 쓰세요.</div>
+<a class="go" id="go" href="#">📊 출장 자료 바로 보기</a>
+<div class="card">
+<h3>📱 아이폰 (사파리)</h3>
+<ol>
+<li>아래 <b>공유 버튼</b>(□↑) → <b>홈 화면에 추가</b> → <b>추가</b></li>
+</ol>
+</div>
+<div class="card">
+<h3>🤖 안드로이드 · 크롬(Chrome)</h3>
+<ol>
+<li>오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> (또는 '홈 화면에 추가') → <b>설치</b></li>
+</ol>
+</div>
+<div class="card">
+<h3>🌐 안드로이드 · 삼성 인터넷</h3>
+<ol>
+<li>아래쪽 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → <b>추가</b></li>
+</ol>
+</div>
+<small>※ 카카오톡에서 열었다면 먼저 사파리·크롬·삼성 인터넷으로 열어 주세요. 복지관 계정(@gnsw.kr) 로그인이 필요해요.</small>
+</main>
+<script>
+var APP = 'https://script.google.com/a/macros/gnsw.kr/s/AKfycbyB_dOf55gpLVUcJAcUlqKsatJC4OTXB4iEENgm7wlvZa48LY7cYhDZ3_VjMlPbRIOr8w/exec?tab=data';
+document.getElementById('go').href = APP;
+var standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+if (standalone) location.replace(APP);
+</script>
+</body>
+</html>
