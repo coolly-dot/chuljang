@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#164e91">
-<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="gangnamon-180.png">
+<link rel="icon" sizes="192x192" type="image/png" href="brand-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <style>
 body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f2f9;color:#222}
 header{background:#164e91;color:#fff;padding:22px 18px;display:flex;align-items:center;gap:12px}
@@ -26,8 +26,8 @@ small{color:#777}
 </style>
 </head>
 <body>
-<header><img src="../icon-180.png" alt=""><b>강남ON</b></header>
-<main><p>강남노인종합복지관 스마트워크 · 복지관 계정으로 로그인해 주세요.</p>
+<header><img src="gangnamon-180.png" alt=""><b>강남ON</b></header>
+<main><p><b>이 화면에서 먼저 홈 화면에 추가해 주세요.</b> 기존 바로가기가 있다면 지우고 다시 추가하세요.</p><p>강남노인종합복지관 스마트워크 · 복지관 계정으로 로그인해 주세요.</p>
 <a class="go" id="go" href="https://script.google.com/a/macros/gnsw.kr/s/AKfycbyB_dOf55gpLVUcJAcUlqKsatJC4OTXB4iEENgm7wlvZa48LY7cYhDZ3_VjMlPbRIOr8w/exec">강남ON 열기</a>
 <div class="card">
 <h3>📱 아이폰 홈 화면에 추가</h3>
@@ -40,7 +40,7 @@ small{color:#777}
 <div class="card">
 <h3>🤖 안드로이드 · 크롬(Chrome)</h3>
 <ol>
-<li>위 주소를 <b>크롬</b>으로 여세요. (카카오톡에서 열었다면 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b> → 크롬)</li>
+<li>이 페이지를 <b>크롬</b>으로 여세요. (카카오톡에서 열었다면 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b> → 크롬)</li>
 <li>오른쪽 위 <b>⋮</b>를 누르세요.</li>
 <li><b>설치 및 바로가기 만들기</b>를 누르세요. (버전에 따라 '홈 화면에 추가' 또는 '앱 설치')</li>
 <li><b>설치</b>를 누르면 끝! (홈 화면에 안 보이면 앱 목록에서 찾아 홈 화면으로 끌어다 놓으세요)</li>
@@ -49,7 +49,7 @@ small{color:#777}
 <div class="card">
 <h3>🌐 안드로이드 · 삼성 인터넷</h3>
 <ol>
-<li>위 주소를 <b>삼성 인터넷</b>으로 여세요.</li>
+<li>이 페이지를 <b>삼성 인터넷</b>으로 여세요.</li>
 <li>아래쪽 <b>≡</b>(메뉴)를 누르세요.</li>
 <li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.</li>
 <li>이름이 <b>강남ON</b>인지 보고 <b>추가</b>를 누르면 끝!</li>
@@ -60,7 +60,7 @@ small{color:#777}
 <script>
 var APP = 'https://script.google.com/a/macros/gnsw.kr/s/AKfycbyB_dOf55gpLVUcJAcUlqKsatJC4OTXB4iEENgm7wlvZa48LY7cYhDZ3_VjMlPbRIOr8w/exec';
 document.getElementById('go').href = APP;
-if (location.hash !== '#add') location.replace(APP);
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches || location.hash !== '#add') location.replace(APP);
 </script>
 </body>
 </html>
