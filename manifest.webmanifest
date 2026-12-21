@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "출장신청서",
-  "short_name": "출장신청서",
+  "name": "강남ON",
+  "short_name": "강남ON",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
