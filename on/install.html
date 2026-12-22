@@ -26,23 +26,44 @@ main{padding:18px;max-width:520px;margin:auto}
 ol{margin:0;padding-left:20px}
 small{color:#777}
 [hidden]{display:none!important}body{background:#f2f6fb;color:#132d50}header{padding:12px 18px}header img{width:32px;height:32px}.hero{text-align:center;padding:9px 0 18px}.hero img,.sample img{border-radius:23%}h1{font-size:21px;margin:12px 0 4px;letter-spacing:-.7px}.hero p{font-size:14px;color:#516480;margin:0}.steps li{padding:5px 0}.sample{display:flex;gap:13px;align-items:center;background:#eff5ff;padding:13px;border-radius:12px;margin:12px 0;font-size:15px;line-height:1.45}.steps p{font-size:14px;color:#8a451b}#skip{display:block;text-align:center;padding:14px;color:#285880}input{width:100%;box-sizing:border-box;font-size:16px;padding:10px}
-#pc{text-align:center}#pc .card{text-align:left}#pc button{width:100%;border:0;cursor:pointer}#pc button:disabled{opacity:.7}#pc summary{cursor:pointer;font-weight:700}#pc li{margin:9px 0}#pc p{line-height:1.6}#pc code{user-select:all}
+#pc{word-break:keep-all;overflow-wrap:anywhere;line-height:1.6}
+#pc h1{text-align:center;margin:10px 0 20px}
+#pc .card{padding:22px}
+#pc .drag{text-align:center}
+#pc p{margin:0}
+#pc .note{font-size:14px;color:#48617b}
+#pc a{color:#104f99;text-underline-offset:4px}
+#pc a:focus-visible,#pc button:focus-visible,#pc input:focus-visible,#pc summary:focus-visible{outline:3px solid #1672c5;outline-offset:3px}
+#pc #desktopLink{display:block;width:fit-content;max-width:100%;box-sizing:border-box;padding:10px 34px;margin:16px auto 10px;border:2px dashed #6694c8;background:#eef5ff;border-radius:10px;font-weight:700;font-size:21px;cursor:grab;user-select:none}
+#pc #desktopLink:active{cursor:grabbing}
+#pc summary{color:#164e91;cursor:pointer;font-weight:700}
+#pc ol{margin-top:14px}
+#pc li+li{margin-top:8px}
+#pc .copy{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+#pc input{flex:1 1 245px;min-width:0;border:1px solid #9cb4cf;border-radius:8px;background:#f8faff;color:#193c62;font-size:14px}
+#pc button{border-radius:8px;color:white;background:#164e91;padding:11px 14px;font:inherit;font-size:14px;cursor:pointer;border:0}
+#pc #result:not(:empty){margin-top:8px;color:#164e91;font-weight:700}
 </style>
 </head>
 <body>
 <header><img src="./apple-touch-icon.png?v=153" alt=""><b>강남ON</b></header>
 <main>
 <section id="pc" hidden>
-<div class="hero"><img src="brand-192.png" width="80" height="80" alt=""><h1>Windows 바탕화면 바로가기</h1><p>강남ON · 강남노인종합복지관</p></div>
-<div class="card">
-<p>이 PC에서 앱을 설치하고 <b>바탕 화면 바로 가기 만들기</b>가 보이면 선택해 주세요. 이후 강남ON 아이콘을 누르면 바로 연결됩니다.</p>
-<button class="go" type="button" id="installPC">강남ON 설치하기</button>
-<p role="status" id="result"></p>
-<details id="help"><summary>설치 창이 뜨지 않거나 아이콘이 없다면</summary>
-<ol><li>Windows에서 Microsoft Edge로 이 페이지를 여세요.</li>
-<li>주소 표시줄의 설치 아이콘 또는 설정 및 기타(…) → 기타 도구 → 앱 → 이 사이트를 앱으로 설치를 선택하세요.</li>
-<li>이미 설치한 경우 주소창에 <code>edge://apps</code>를 입력하고 강남ON → 세부 정보 → 바탕 화면 바로 가기 만들기를 선택하세요.</li></ol>
-<p>Chrome에서는 주소 표시줄의 설치 아이콘을 누르세요. 이미 설치했다면 <code>chrome://apps</code>에서 강남ON을 마우스 오른쪽 버튼으로 눌러 바로가기를 만드세요.</p></details></div>
+<h1>Windows 바탕화면 바로가기 만들기</h1>
+<div class="card drag">
+<p>창을 줄여 바탕화면이 보이게 하세요.<br>아래 링크를 바탕화면의 빈 곳으로 끌어 놓으세요.</p>
+<a id="desktopLink" draggable="true" href="https://coolly-dot.github.io/chuljang/on/" target="_blank" rel="noopener noreferrer">강남ON</a>
+<p class="note">바탕화면의 바로가기를 두 번 클릭하면 강남ON이 열립니다.</p>
+</div>
+<details class="card"><summary>끌어 놓기 어려우면 주소로 만들기</summary>
+<ol>
+<li>강남ON 주소를 복사하세요.
+<div class="copy"><input id="desktopAddress" aria-label="강남ON 주소" readonly><button type="button" id="copyAddress">주소 복사</button></div>
+<p id="result" class="note" role="status"></p></li>
+<li>바탕화면의 빈 곳을 마우스 오른쪽 버튼으로 클릭하고 <b>새로 만들기 → 바로 가기</b>를 선택하세요.</li>
+<li>항목 위치에 주소를 붙여 넣고 <b>다음</b>을 누르세요.</li>
+<li>이름에 <b>강남ON</b>을 입력하고 <b>마침</b>을 누르세요.</li>
+</ol></details>
 </section>
 <section id="ios" hidden>
 <div class="hero"><img src="./apple-touch-icon.png?v=153" width="82" height="82" alt="강남ON 로고"><h1>이 화면에서 바로 추가하세요</h1><p>강남노인종합복지관 · 아이폰 설치 안내</p></div>
@@ -92,19 +113,23 @@ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='Ma
 var get=function(k){return document.getElementById(k)};
 if(navigator.standalone===true)location.replace(APP);
 else if(new URLSearchParams(location.search).get('windows')==='1'){
+ document.title='Windows 바탕화면 바로가기 만들기 · 강남ON';
  get('pc').hidden=false;
- let offer=null,button=get('installPC'),msg=get('result');
- function help(){get('help').open=true;msg.textContent='설치 메뉴에서 직접 선택해 주세요.'}
- function done(){button.hidden=true;msg.textContent='설치 후 바탕 화면 바로 가기 만들기를 선택하세요.';get('help').open=true}
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();offer=e});
- window.addEventListener('appinstalled',done);
- button.onclick=async function(){
-  if(!offer)return help();
-  const prompt=offer;offer=null;button.disabled=true;
-  try{await prompt.prompt();const answer=await prompt.userChoice;if(answer.outcome==='accepted')done();else help()}
-  catch(e){help()}finally{button.disabled=false}
+ get('skip').hidden=true;
+ // Dragging and copying use the public launcher, never the setup page or a session URL.
+ const address=get('desktopLink').href;
+ const field=get('desktopAddress');
+ field.value=address;
+ field.onclick=function(){field.select()};
+ get('copyAddress').onclick=async function(){
+  try{
+   await navigator.clipboard.writeText(address);
+   get('result').textContent='주소를 복사했습니다.';
+  }catch(e){
+   field.focus();field.select();
+   get('result').textContent='선택한 주소를 Ctrl+C로 복사하세요.';
+  }
  };
- if(!/Windows/i.test(navigator.userAgent)){button.hidden=true;msg.textContent='Windows PC에서 강남ON 관리모드를 열어 주세요.';get('help').open=true}
 }else if(ios){
  get('ios').hidden=false;
  get('kakao').hidden=!/KAKAOTALK|Instagram|FBAN|FBAV/i.test(navigator.userAgent)
